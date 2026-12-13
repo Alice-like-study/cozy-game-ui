@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>森林邮局 · 小游戏 UI 换装示例</title>
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <main>
+    <section aria-labelledby="before-title">
+      <h1 id="before-title">换装前</h1>
+      <div class="phone before">
+        <h2 class="game-title">森林邮局</h2>
+        <p class="mail-status" data-count>已送 0 封信</p>
+        <div class="placeholder" aria-hidden="true">邮局</div>
+        <button class="send" type="button" data-send>开始送信</button>
+        <button class="mail" type="button" aria-controls="before-mail" aria-haspopup="dialog" data-mail>信箱</button>
+      </div>
+      <dialog class="letter" id="before-mail" aria-labelledby="before-mail-title">
+        <h2 id="before-mail-title">信箱</h2>
+        <p>给住在森林里的朋友送一封信吧！</p>
+        <form method="dialog"><button type="submit">收好信件</button></form>
+      </dialog>
+    </section>
+
+    <section aria-labelledby="after-title">
+      <h1 id="after-title">换装后</h1>
+      <div class="phone after">
+        <h2 class="game-title">森林邮局</h2>
+        <p class="mail-status" data-count>已送 0 封信</p>
+        <button class="send" type="button" data-send>开始送信</button>
+        <button class="mail" type="button" aria-controls="after-mail" aria-haspopup="dialog" data-mail>
+          <img src="../cozy-game-ui/assets/mail-icon.png" width="44" height="44" alt="">
+          <span>信箱</span>
+        </button>
+      </div>
+      <dialog class="letter illustrated" id="after-mail" aria-labelledby="after-mail-title">
+        <h2 id="after-mail-title">信箱</h2>
+        <p>给住在森林里的朋友送一封信吧！</p>
+        <form method="dialog"><button type="submit">收好信件</button></form>
+      </dialog>
+    </section>
+    <p class="screen-reader" role="status" id="announcement"></p>
+  </main>
+</body>
+</html>
