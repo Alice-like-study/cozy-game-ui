@@ -17,10 +17,11 @@ const pick=process.argv[3]
 if(pick&&!Object.hasOwn(pages,pick))throw Error('Unknown module')
 const dir=path.join(root,'game-last-mile')
 fs.mkdirSync(dir,{recursive:true})
-const configs={layout:layout(),pages,rules:{dayOffsetMinutes:480,loading:{firstFrame:[],optional:[],themes:[]},shop:{slots:6,channels:[],round:0,pool:[],resetHour:0},sign:{days:7,miss:'restart',packs:[]},tasks:[],invites:[],save:['preferences','level','session','inventory','collection','claims','shopBatch','activity','settledRounds']}}
-for(const [key,obj] of Object.entries(pick?{[pick]:{actions:pages[pick],layout:configs.layout[pick]}}:configs)){
+const configs={layout:layout(),pages,rules:{dayOffsetMinutes:480,loading:{firstFrame:[],optional:[],themes:[]},shop:{...require('./shop.cjs').defaults,channels:[],round:0,pool:[],resetHour:0},sign:{days:7,miss:'restart',packs:[]},tasks:[],invites:[],save:['preferences','level','session','inventory','collection','claims','shopBatch','activity','settledRounds']}}
+for(const [key,obj] of Object.entries(pick?{[pick]:{actions:pages[pick],layout:configs.layout[pick],rules:configs.rules}}:configs)){
  const file=path.join(dir,key+'.json')
  if(fs.existsSync(file)){console.log('保留已有文件',key);continue}
  fs.writeFileSync(file,JSON.stringify(obj,null,2),{flag:'wx'})
  console.log('已生成',key)
 }
+
