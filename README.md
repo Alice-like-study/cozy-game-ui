@@ -26,3 +26,12 @@
 | [木框面板](cozy-game-ui/assets/wood-panel.png) | 弹窗里的标题、内容和关闭按钮 |
 
 「森林邮局」的四张示例图为这次制作新生成，可作为生图参考。小屋取材于《找猹》的正面微缩场景，按钮和图标参考《搬画上车》的色彩、厚边和灯光。
+## 小游戏页面配置
+
+[布局配置](game-layout-config/SKILL.md) 处理尺寸、安全区和位置。 [小游戏最后一公里](game-last-mile/SKILL.md) 负责按现有工程补足页面行为。两者复用项目已有 UI。下载完整仓库后，将下方路径替换为本机仓库绝对路径。
+
+在游戏项目根目录运行 `node /仓库路径/game-last-mile/setup.cjs .` 生成布局、路由、机制参数。可在命令结尾追加 loading、home、settings、routes、supply、shop、rewards、pause、win 或 loss 单独生成。已有同名文件保留。商品、奖励、首屏资源由目标游戏决定，空数组需要按项目填入。
+
+复制给编程助手：
+
+> 请读取仓库里的 game-last-mile/SKILL.md 和 game-layout-config/SKILL.md，在当前小游戏执行一键补全。沿用现有画面与玩法，逐个入口接通，实测后交付修改和待配置项。
